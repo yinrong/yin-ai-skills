@@ -9,6 +9,7 @@ AI 辅助开发的 Skills 集合，专为 Claude Code 设计。
 | [**recursive-research**](./recursive-research/) | 自动化深度调研 | `/recursive-research "主题"` |
 | [**code-iteration**](./code-iteration/) | 代码持续迭代实验 | `/code-iteration "实验名" "目标"` |
 | [**memory-sync**](./memory-sync/) | 跨主机记忆同步 | `/memory-sync init` |
+| [**vps-finder**](./vps-finder/) | 云服务器选购，实时对比价格 | `/vps-finder 月付 国内 独立IP` |
 
 ---
 
@@ -59,6 +60,24 @@ AI 自动迭代直到完成目标，完整记录所有细节（含失败路径�
 
 ---
 
+### 4. vps-finder（云服务器选购助手）
+
+根据需求实时抓取主流供应商（腾讯云、阿里云、DigitalOcean、RackNerd 等）价格，对比后给出含购买链接的推荐表。
+
+**适用场景**：买云服务器 · VPS 选购 · 对比价格 · 找便宜主机
+
+**快速开始**：
+```bash
+/vps-finder                          # 交互式问答
+/vps-finder 月付 国内 独立IP 50元以内  # 直接描述需求
+```
+
+**内置供应商**：腾讯云轻量 · 阿里云轻量 · 华为云 · 雨云 · DigitalOcean · Vultr · RackNerd · 搬瓦工 · Hetzner · CloudCone
+
+[查看详细文档 →](./vps-finder/SKILL.md)
+
+---
+
 ## 🚀 安装
 
 **全局安装（推荐）**：
@@ -95,6 +114,7 @@ Skills 仅在该项目中可用。
 | 调研技术方案、查找资料 | `recursive-research` |
 | 写代码、做实验、调试 | `code-iteration` |
 | 多机器共享经验 | `memory-sync` |
+| 买云服务器、对比 VPS 价格 | `vps-finder` |
 
 ### 组合使用
 
