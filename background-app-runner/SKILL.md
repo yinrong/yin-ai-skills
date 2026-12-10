@@ -75,9 +75,10 @@ powershell -ExecutionPolicy Bypass -File "<skill-dir>/scripts/probe_env.ps1"
 
 - **适用性门控**：目标应用拥有可用的 Web 入口，或属于标准 Win32 / WPF 桌面软件（非加密控件、非网页强风控拦截）。
 
-- **路径 3A：Web 持久化浏览器 / Playwright / CDP（优先）**
-  - 内存仅需数百 MB，速度远快于视觉桌面点击。优先使用内置浏览器、指定隔离 Chrome Profile，或固定 `userDataDir` 的 Playwright `launch_persistent_context`（例如存放在 `$env:LOCALAPPDATA\ai-browser-profiles\<app-name>`）。
-  - **持久化 session 铁律**：严禁每次任务新建临时无痕目录，否则会反复触发二次验证或风控踢出。任务结束时只关闭新增标签页或浏览器进程，绝不删除 Profile 目录、Cookie 库与 `storage_state.json`。
+- **路径 3A：Web 无焦点控制（严格顺位：`3A-1` 内置 browser → `3A-2` 持久化 Playwright / CDP）**
+  - **3A-1（交互式 Agent 网页任务首选）：内置 browser**，天然隔离且绝不抢占宿主机桌面焦点，支持扫码或人机校验时由人工在界面中途接管，且基础反爬风险低于裸无头浏览器。
+  - **3A-2（定时无人值守、高频批量、多账号并发或客户端无内置浏览器时）：持久化 Playwright / CDP**，内存仅需数百 MB 且执行速度毫秒级，必须使用固定 `userDataDir` 的 `launch_persistent_context`（例如 `$env:LOCALAPPDATA\ai-browser-profiles\<app-name>`）。严禁拉起或操作用户日常桌面 Chrome Profile，防止抢夺前台焦点。
+  - **持久化 session 铁律**：严禁每次任务新建临时无痕目录，否则会反复触发二次验证或风控踢出。任务结束时只关闭新增标签页或隔离进程，绝不删除 Profile 目录、Cookie 库与 `storage_state.json`。
   - **降级边界**：若无头模式一打开即触发平台风控拦截（如提示「非法访问」），或登录后强制弹出滑块、活体人脸扫脸二维码，立即判定本顺位不适用，直接进入第 3 顺位。
 
 - **路径 3B：传统 Win32 / WPF 无焦点控制（UIA Pattern / 窗口消息）**
@@ -143,7 +144,7 @@ powershell -ExecutionPolicy Bypass -File "<skill-dir>/scripts/probe_env.ps1"
 | 顺位 | 方案 | 最适用目标 | 额外内存 | Session 持久化方式 | 快速跳过条件 |
 |------|------|------------|----------|--------------------|--------------|
 | 1 | 方案 2（Sandbox / Hyper-V） | 需完整隔离的 Windows 软件 | 1 到 2.5 GB | `<MappedFolder>` 挂载或 Hyper-V 检查点 | 家庭版系统，或纯网页轻量任务 |
-| 2 | 方案 3（持久化 Web / UIA） | Web 端、标准 Win32 / WPF 软件 | 0 到 500 MB | 固定 `userDataDir`、复用现成进程 | 网页强风控、自绘/Electron/加密控件 |
+| 2 | 方案 3（内置 browser → 持久化 Playwright / UIA） | Web 端、标准 Win32 / WPF 软件 | 0 到 500 MB | 内置持久化、固定 `userDataDir`、复用现成进程 | 网页强风控、自绘/Electron/加密控件 |
 | 3 | Android 后台（模拟器 / 容器 / 真机屏） | 有移动端的各类 App | 0.5 到 2 GB | 实例磁盘、ext4 数据卷、真机系统 | 纯桌面软件，或强风控禁入模拟器 |
 | 4 | 方案 1（VMware LTSC + 远程 MCP） | 家庭版下的现代 Windows 桌面软件 | 3 到 4 GB | 基线快照 + `vmrun suspend` 挂起 | 前 3 顺位已能低成本稳定解决 |
 
