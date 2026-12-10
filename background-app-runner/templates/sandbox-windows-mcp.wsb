@@ -1,0 +1,27 @@
+<!--
+  Windows Sandbox template for background-app-runner (Tier 1 / Scheme 2).
+  Requires Windows 10/11 Pro, Enterprise, or Education with Windows Sandbox enabled.
+
+  Before launching:
+  1. Replace C:\path\to\persistent-sandbox-state with your dedicated host folder.
+     Store portable browser profiles, userDataDir, and cookies inside this mapped folder
+     so sessions survive sandbox restarts.
+  2. Create start-windows-mcp.ps1 inside that host folder with:
+       $env:WINDOWS_MCP_SCREENSHOT_BACKEND = "mss"
+       windows-mcp serve --transport streamable-http --host 0.0.0.0 --port 8000 --auth-key "<YOUR_TOKEN>" --stateless-http
+-->
+<Configuration>
+  <VGpu>Default</VGpu>
+  <Networking>Enable</Networking>
+  <MemoryInMB>2048</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder>
+      <HostFolder>C:\path\to\persistent-sandbox-state</HostFolder>
+      <SandboxFolder>C:\Users\WDAGUtilityAccount\Desktop\state</SandboxFolder>
+      <ReadOnly>false</ReadOnly>
+    </MappedFolder>
+  </MappedFolders>
+  <LogonCommand>
+    <Command>powershell -ExecutionPolicy Bypass -File C:\Users\WDAGUtilityAccount\Desktop\state\start-windows-mcp.ps1</Command>
+  </LogonCommand>
+</Configuration>

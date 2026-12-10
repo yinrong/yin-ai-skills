@@ -10,6 +10,7 @@ AI 辅助开发的 Skills 集合，专为 Claude Code 设计。
 | [**code-iteration**](./code-iteration/) | 代码持续迭代实验 | `/code-iteration "实验名" "目标"` |
 | [**memory-sync**](./memory-sync/) | 跨主机记忆同步 | `/memory-sync init` |
 | [**vps-finder**](./vps-finder/) | 云服务器选购，实时对比价格 | `/vps-finder 月付 国内 独立IP` |
+| [**background-app-runner**](./background-app-runner/) | 无焦点后台应用调度（4 顺位隔离与持久化） | `/background-app-runner 后台运行目标应用` |
 
 ---
 
@@ -78,6 +79,21 @@ AI 自动迭代直到完成目标，完整记录所有细节（含失败路径�
 
 ---
 
+### 5. background-app-runner（无焦点后台应用调度）
+
+按适用性与资源效率 4 级顺位（Windows Sandbox/Hyper-V 远程模式 → 持久化 Web/UIA 旁路 → Android 后台自动化 → VMware 轻量虚拟机）在隔离桌面或后台会话运行应用，不抢占用户键鼠焦点并持久化登录 session。
+
+**适用场景**：后台运行应用 · 不抢用户焦点 · 持久化登录态 · 隔离桌面多开
+
+**快速开始**：
+```bash
+/background-app-runner 后台运行目标应用
+```
+
+[查看详细文档 →](./background-app-runner/SKILL.md)
+
+---
+
 ## 🚀 安装
 
 **全局安装（推荐）**：
@@ -115,6 +131,7 @@ Skills 仅在该项目中可用。
 | 写代码、做实验、调试 | `code-iteration` |
 | 多机器共享经验 | `memory-sync` |
 | 买云服务器、对比 VPS 价格 | `vps-finder` |
+| 后台运行应用且不抢占用户桌面焦点 | `background-app-runner` |
 
 ### 组合使用
 
